@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Wetter</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14275c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314275c'/><circle cx='16' cy='17' r='8' fill='%23ffd23f'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <form id="suche" role="search">
+    <input id="ort" type="search" placeholder="Ort suchen" aria-label="Ort suchen" autocomplete="off" enterkeyhint="search">
+    <button type="button" id="hier">Mein Standort</button>
+    <div id="treffer" hidden></div>
+  </form>
+  <nav id="orte" aria-label="Gespeicherte Orte"></nav>
+</header>
+<main>
+  <section id="kopf">
+    <h1 id="satz">Wo soll ich nachsehen?</h1>
+    <p id="unter" role="status">Such einen Ort oder nimm deinen Standort.</p>
+  </section>
+  <div id="inhalt" hidden>
+    <div id="himmel" tabindex="0" role="slider" aria-label="Stunde wählen"><svg aria-hidden="true"></svg></div>
+    <section id="stunde" aria-live="polite"></section>
+    <section class="teil"><h2>Die nächsten Tage</h2><p class="leise">Balken: Bereich, in dem die Temperatur mit 80 % Wahrscheinlichkeit liegt. Tippe auf einen Tag für die Stunden.</p><div id="tage"></div></section>
+    <section class="teil" id="luft"></section>
+    <section class="teil" id="guete"></section>
+  </div>
+</main>
+<footer>Daten: <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://api.met.no/">MET Norway</a>, <a href="https://brightsky.dev/">Bright Sky / DWD</a>, <a href="https://www.meteoschweiz.admin.ch/">MeteoSchweiz</a>. Luftdaten: CAMS. Bei Unwettergefahr gelten die amtlichen Warnungen.</footer>
+<script src="engine.js"></script>
+<script src="daten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

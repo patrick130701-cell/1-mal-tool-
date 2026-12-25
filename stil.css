@@ -1,0 +1,36 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1838);--ink:light-dark(#14275c,#eaf0ff);--leise:light-dark(#52618c,#a3b2dc);--feld:light-dark(#e6effb,#1a2a58);--regen:light-dark(#1f5fd6,#7fb2ff);--sonne:#ffc928;--nacht:#14275c}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+header,#kopf,#stunde,.teil,footer{max-width:1080px;margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+header{padding-top:max(14px,env(safe-area-inset-top))}
+form{display:flex;gap:8px;position:relative}
+input{flex:1;font:inherit;color:inherit;background:var(--feld);border:0;border-radius:10px;padding:0 14px;height:46px;-webkit-appearance:none}
+input::placeholder{color:var(--leise);opacity:1}
+button{font:inherit;font-weight:500;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;touch-action:manipulation}
+#hier{background:var(--feld);border-radius:10px;padding:0 14px;white-space:nowrap}
+:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
+#treffer{position:absolute;inset:52px 0 auto;z-index:5;background:var(--bg);border-radius:12px;box-shadow:0 10px 34px #0b163a55;overflow:hidden}
+#treffer button{display:block;width:100%;text-align:left;padding:10px 14px}#treffer button:hover,#treffer button:focus{background:var(--feld)}#treffer small,#treffer p{color:var(--leise)}#treffer p{margin:0;padding:12px 14px}
+#orte{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}#orte button{flex:none;color:var(--leise)}#orte [aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--sonne)}
+#kopf{padding-block:18px 20px}
+h1{font-size:clamp(31px,6.4vw,52px);line-height:1.06;font-weight:800;letter-spacing:-.025em;margin:0;max-width:19ch;text-wrap:balance}
+#unter{margin:10px 0 0;color:var(--leise);min-height:24px}
+#himmel{height:clamp(320px,48vh,480px);cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+#himmel svg{display:block;width:100%;height:100%;font-family:inherit}
+#stunde{display:flex;flex-wrap:wrap;gap:8px 44px;padding-block:18px 8px;align-items:baseline}
+#stunde>p{margin:0;flex:0 1 auto}#stunde .wann{flex-basis:100%;font-weight:700}#stunde b{display:block;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em}#stunde span{color:var(--leise)}
+.teil{padding-block:34px 6px}h2{font-size:25px;line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:0 0 6px}.leise{color:var(--leise);margin:0 0 12px;max-width:66ch}
+#tage button{display:grid;grid-template-columns:92px 72px minmax(0,1fr) 34px;gap:8px;align-items:center;width:100%;text-align:left;padding:8px 10px;margin-inline:-10px;width:calc(100% + 20px);border-radius:10px;min-height:62px}
+#tage button[aria-pressed=true]{background:var(--feld)}
+#tage small{white-space:nowrap;display:block;color:var(--leise);font-size:14px;font-weight:400;line-height:1.3}
+#tage .pr{color:var(--regen);font-weight:800;font-size:19px;line-height:1.2}
+.spur{position:relative;height:40px}.spur i{position:absolute;top:19px;height:8px;border-radius:4px}.spur .weit{background:var(--feld)}#tage [aria-pressed=true] .weit{background:light-dark(#c9dbf5,#2c4079)}.spur .kern{background:linear-gradient(90deg,#4c8df0,#ffc928)}
+.spur em{position:absolute;top:-4px;font-style:normal;font-weight:700;font-size:15px;transform:translateX(-50%);white-space:nowrap}
+#tage svg{width:34px;height:34px}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 28px;margin:14px 0 22px}.zahlen p{margin:0;color:var(--leise)}.zahlen b{display:block;color:var(--ink);font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.modell{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:5px 0}.modell i{display:block;height:12px;border-radius:0 6px 6px 0;background:var(--regen)}.modell span:last-child{text-align:right;font-weight:700}
+#guete h3{font-size:18px;margin:18px 0 4px}.aus{color:var(--leise)}
+footer{padding-block:34px 40px;font-size:14px;color:var(--leise)}footer a{color:inherit}
+@media(min-width:760px){#tage button{grid-template-columns:130px 150px minmax(0,1fr) 40px;gap:20px}}
+@media(max-width:560px){#stunde{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;align-items:start}#stunde .wann{grid-column:1/-1}#stunde b{font-size:26px}}
